@@ -3,12 +3,28 @@ grafana:
     enabled: false
   ingress:
     enabled: false
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
   revisionHistoryLimit: 2
 
 prometheus:
   prometheusSpec:
     retention: 7d
     retentionSize: 2GiB
+    scrapeInterval: 1m
+    evaluationInterval: 1m
+    resources:
+      requests:
+        cpu: 250m
+        memory: 512Mi
+      limits:
+        cpu: 1
+        memory: 1536Mi
     storageSpec:
       volumeClaimTemplate:
         spec:
@@ -19,8 +35,41 @@ prometheus:
             requests:
               storage: 3Gi
 
+alertmanager:
+  alertmanagerSpec:
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 250m
+        memory: 256Mi
+
 prometheusOperator:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi
   revisionHistoryLimit: 2
 
 kube-state-metrics:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi
   revisionHistoryLimit: 2
+
+prometheus-node-exporter:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
